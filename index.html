@@ -5,313 +5,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Christmas 2026</title>
+<title>Happy New Year 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --dl-green: #86BC25; --dl-neon: #86EB22; --dl-black: #0A0A0A; --dl-charcoal: #282728;
-    --dl-gray-200: #E6E6E6; --dl-white: #FFFFFF; --warning: #E8A317; --error: #DA291C;
+    --dl-green: #86BC25; --dl-neon: #86EB22; --dl-blue: #00A3E0; --dl-black: #0A0A0A;
+    --dl-charcoal: #282728; --dl-gray-200: #E6E6E6; --dl-white: #FFFFFF; --gold: #E8A317; --error: #DA291C;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Open Sans', sans-serif; color: var(--dl-white); min-height: 100vh; overflow-x: hidden;
-    background: radial-gradient(circle at 50% 0%, #1d2a12 0%, var(--dl-charcoal) 45%, var(--dl-black) 100%); }
-  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-  .page { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+    background: linear-gradient(180deg, #03060c 0%, #0a1018 55%, #14210a 100%); background-attachment: fixed; }
+  .star { position: fixed; width: 2px; height: 2px; border-radius: 50%; background: var(--dl-white); animation: twinkle 3s ease-in-out infinite; z-index: 0; }
+  #sky { position: fixed; inset: 0; z-index: 1; cursor: crosshair; }
+  #city { position: fixed; left: 0; right: 0; bottom: 0; height: 22vh; z-index: 1; pointer-events: none; background: #04070b;
+    clip-path: polygon(0 100%,0 60%,4% 60%,4% 35%,8% 35%,8% 55%,12% 55%,12% 20%,16% 20%,16% 50%,21% 50%,21% 30%,26% 30%,26% 62%,31% 62%,31% 40%,35% 40%,35% 15%,39% 15%,39% 45%,45% 45%,45% 58%,50% 58%,50% 25%,55% 25%,55% 50%,60% 50%,60% 35%,65% 35%,65% 60%,70% 60%,70% 22%,74% 22%,74% 48%,80% 48%,80% 38%,85% 38%,85% 58%,90% 58%,90% 28%,95% 28%,95% 52%,100% 52%,100% 100%); }
+  .page { position: relative; z-index: 2; max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; pointer-events: none; }
+  .page > *, .page button, .page input { pointer-events: auto; }
   header { text-align: center; margin-bottom: 48px; animation: fade 0.8s ease both; }
-  .eyebrow { color: var(--dl-neon); letter-spacing: 4px; text-transform: uppercase; font-weight: 600; font-size: 14px; }
-  h1 { font-size: clamp(48px, 9vw, 96px); font-weight: 800; line-height: 1.1; margin: 16px 0; }
-  h1 span { color: var(--dl-neon); }
-  .sub { font-weight: 300; font-size: 18px; color: var(--dl-gray-200); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .card { background: rgba(40,39,40,0.75); border: 1px solid rgba(230,230,230,0.15); border-radius: 8px;
-    padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); backdrop-filter: blur(6px); animation: fade 0.8s ease both; }
+  .eyebrow { color: var(--dl-neon); letter-spacing: 8px; text-transform: uppercase; font-weight: 600; font-size: 16px; }
+  h1 { font-size: clamp(64px, 18vw, 192px); font-weight: 800; line-height: 1; margin: 16px 0;
+    background: linear-gradient(90deg, #86EB22, #E8A317, #FFFFFF, #86EB22); background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 24px rgba(134,235,34,0.35)); animation: shimmer 6s linear infinite; }
+  #wish { min-height: 32px; font-size: 20px; font-weight: 300; color: var(--dl-gray-200); animation: fade 0.8s ease both; }
+  .card { background: rgba(40,39,40,0.78); border: 1px solid rgba(230,230,230,0.15); border-radius: 8px; padding: 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); backdrop-filter: blur(6px); animation: fade 0.8s ease both; }
   .card + .card { margin-top: 24px; }
   h2 { font-size: 24px; font-weight: 700; margin-bottom: 16px; }
-  h3 { font-size: 16px; font-weight: 600; color: var(--dl-gray-200); }
-  .tree-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .tree-wrap svg { width: 100%; max-width: 380px; filter: drop-shadow(0 0 24px rgba(134,235,34,0.25)); }
-  .bulb { animation: twinkle 2s ease-in-out infinite; }
-  .star { animation: glow 2.4s ease-in-out infinite; }
-  .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-  .tile { background: var(--dl-black); border: 1px solid rgba(230,230,230,0.15); border-radius: 8px; padding: 16px 8px; }
-  .tile b { display: block; font-size: 32px; font-weight: 800; color: var(--dl-neon); }
-  .tile small { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--dl-gray-200); }
-  .ring-row { display: flex; align-items: center; gap: 24px; }
-  .ring { position: relative; width: 128px; height: 128px; flex-shrink: 0; }
-  .ring svg { transform: rotate(-90deg); }
-  .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .ring-label b { font-size: 24px; font-weight: 800; }
-  .ring-label small { font-size: 12px; color: var(--dl-gray-200); }
-  #ringBar { transition: stroke-dashoffset 1s ease; }
-  form, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  input { flex: 1; min-width: 160px; padding: 16px; font: inherit; color: var(--dl-white); background: var(--dl-black);
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input[type=text] { flex: 1; min-width: 200px; padding: 16px; font: inherit; color: var(--dl-white); background: var(--dl-black);
     border: 1px solid var(--dl-gray-200); border-radius: 4px; transition: border-color 0.2s ease; }
-  input:focus { outline: none; border-color: var(--dl-neon); }
-  input.ok { border-color: var(--dl-neon); }
-  input.bad { border-color: var(--error); }
+  input[type=text]:focus, input[type=text].ok { outline: none; border-color: var(--dl-neon); }
+  input[type=text].bad { border-color: var(--error); }
+  input[type=range] { flex: 1; min-width: 120px; accent-color: var(--dl-green); }
   button { padding: 16px 24px; font: inherit; font-weight: 600; cursor: pointer; border: none; border-radius: 4px;
     background: var(--dl-green); color: var(--dl-black); transition: background 0.2s ease; }
   button:hover { background: var(--dl-neon); }
   button.ghost { background: transparent; color: var(--dl-white); border: 1px solid var(--dl-gray-200); }
   button.ghost:hover { border-color: var(--dl-neon); color: var(--dl-neon); }
-  #music { position: fixed; top: 16px; right: 16px; z-index: 6; }
-  .hint { min-height: 24px; margin-top: 8px; font-size: 14px; }
+  .hint { min-height: 24px; margin: 8px 0 16px; font-size: 14px; }
   .hint.ok { color: var(--dl-neon); }
   .hint.bad { color: #ff6b5e; }
-  #greeting { margin: 16px 0; font-size: 20px; font-weight: 600; line-height: 1.5; }
-  .gift { position: relative; width: 160px; height: 150px; margin: 0 auto 16px; cursor: pointer; }
-  .gift:focus-visible { outline: 2px solid var(--dl-neon); outline-offset: 8px; }
-  .gift .box, .gift .lid { position: absolute; left: 0; right: 0; margin: auto;
-    background: linear-gradient(90deg, transparent 43%, var(--warning) 43%, var(--warning) 57%, transparent 57%), var(--error); }
-  .gift .box { bottom: 0; width: 140px; height: 90px; border-radius: 0 0 4px 4px; }
-  .gift .lid { bottom: 90px; width: 160px; height: 32px; border-radius: 4px; filter: brightness(0.85);
-    transform-origin: left bottom; transition: transform 0.5s ease; }
-  .gift.open .lid { transform: translate(24px, -40px) rotate(14deg); }
-  #giftMsg { text-align: center; min-height: 56px; font-size: 18px; font-weight: 600; line-height: 1.5; }
+  .stats { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; font-size: 14px; color: var(--dl-gray-200); }
+  .bar { flex: 1; height: 8px; background: var(--dl-black); border-radius: 4px; overflow: hidden; }
+  #barFill { height: 100%; width: 0; background: var(--dl-green); transition: width 0.4s ease; }
+  ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  li { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--dl-black); border-left: 4px solid var(--gold);
+    border-radius: 4px; animation: fade 0.4s ease both; }
+  li.done { border-left-color: var(--dl-neon); }
+  li.done span { text-decoration: line-through; color: var(--dl-gray-200); opacity: 0.7; }
+  li span { flex: 1; word-break: break-word; }
+  li input { width: 24px; height: 24px; accent-color: var(--dl-green); cursor: pointer; }
+  li button { padding: 8px 16px; }
   footer { text-align: center; margin-top: 48px; color: var(--dl-gray-200); font-size: 14px; }
   @keyframes fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
-  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .ring-row { flex-direction: column; text-align: center; } }
+  @keyframes shimmer { to { background-position: 300% 0; } }
+  @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<button id="music" class="ghost" aria-pressed="false">Play music</button>
+<div id="stars" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="city" aria-hidden="true"></div>
 
 <div class="page">
   <header>
-    <p class="eyebrow">Season's Greetings</p>
-    <h1>Happy <span>Christmas</span> 2026</h1>
-    <p class="sub">Wishing you warmth, joy and a bright start to the new year.</p>
+    <p class="eyebrow">Happy New Year</p>
+    <h1>2027</h1>
+    <p id="wish" aria-live="polite"></p>
   </header>
 
-  <main class="grid">
-    <div class="tree-wrap">
-      <svg viewBox="0 0 300 340" role="img" aria-label="Decorated Christmas tree">
-        <rect x="132" y="278" width="36" height="46" fill="#6b4423" rx="2"/>
-        <polygon points="150,140 40,285 260,285" fill="#4f7a14"/>
-        <polygon points="150,85 58,210 242,210" fill="#6B9A1E"/>
-        <polygon points="150,36 80,145 220,145" fill="#86BC25"/>
-        <polygon class="star" points="150,6 156,22 173,22 159,32 164,49 150,39 136,49 141,32 127,22 144,22" fill="#E8A317"/>
-        <g id="bulbs"></g>
-      </svg>
-      <div class="card" style="width:100%">
-        <h2>Open your gift</h2>
-        <div id="gift" class="gift" role="button" tabindex="0" aria-label="Open the gift box">
-          <div class="lid"></div><div class="box"></div>
-        </div>
-        <p id="giftMsg" aria-live="polite">Click the box to reveal a surprise.</p>
+  <main>
+    <div class="card">
+      <h2>Celebration controls</h2>
+      <div class="row">
+        <button id="musicBtn" type="button" aria-pressed="false">Play music</button>
+        <input id="vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume">
+        <button id="showBtn" type="button" class="ghost">Grand finale</button>
+        <button id="autoBtn" type="button" class="ghost" aria-pressed="true">Auto fireworks: on</button>
       </div>
+      <p id="song" class="hint">Click anywhere on the sky to launch a firework. Music needs a click to start.</p>
     </div>
 
-    <section>
-      <div class="card">
-        <h2>Countdown to Christmas Day</h2>
-        <div class="timer" aria-live="polite">
-          <div class="tile"><b id="d">00</b><small>Days</small></div>
-          <div class="tile"><b id="h">00</b><small>Hours</small></div>
-          <div class="tile"><b id="m">00</b><small>Mins</small></div>
-          <div class="tile"><b id="s">00</b><small>Secs</small></div>
-        </div>
-      </div>
-
-      <div class="card ring-row">
-        <div class="ring">
-          <svg width="128" height="128" viewBox="0 0 128 128">
-            <circle cx="64" cy="64" r="52" fill="none" stroke="#1A1A1A" stroke-width="12"/>
-            <circle id="ringBar" cx="64" cy="64" r="52" fill="none" stroke="#86EB22" stroke-width="12"
-                    stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
-          </svg>
-          <div class="ring-label"><b id="pct">0%</b><small>of the way</small></div>
-        </div>
-        <div>
-          <h3>December progress</h3>
-          <p id="ringText" class="sub">Tracking Dec 1 to Dec 25, 2026.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Send a Christmas wish</h2>
-        <form id="wishForm" novalidate>
-          <input id="name" type="text" placeholder="Enter a name" autocomplete="off" aria-label="Recipient name">
-          <button type="submit">Create greeting</button>
-        </form>
-        <p id="hint" class="hint"></p>
-        <p id="greeting"></p>
-        <div id="shareRow" class="actions" hidden>
-          <button id="shareBtn" type="button">Share card</button>
-          <button id="downloadBtn" type="button" class="ghost">Download PNG</button>
-        </div>
-      </div>
-    </section>
+    <div class="card">
+      <h2>My 2027 resolutions</h2>
+      <form id="form" class="row" novalidate>
+        <input id="goal" type="text" placeholder="e.g. Learn a new skill" autocomplete="off" aria-label="Resolution">
+        <button type="submit">Add</button>
+        <button id="ideaBtn" type="button" class="ghost">Inspire me</button>
+      </form>
+      <p id="hint" class="hint"></p>
+      <div class="stats"><span id="count">0 of 0 achieved</span><div class="bar"><div id="barFill"></div></div></div>
+      <ul id="list"></ul>
+    </div>
   </main>
 
-  <footer>Made with care for the 2026 holiday season.</footer>
+  <footer>Wishing you health, joy and success in 2027.</footer>
 </div>
 
 <script>
   const $ = id => document.getElementById(id);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- Tree ornaments ----
-  const bulbColors = ['#DA291C', '#E8A317', '#00A3E0', '#FFFFFF'];
-  [[130,120],[172,108],[110,185],[150,170],[195,190],[88,262],[140,245],[192,252],[222,268],[118,222],[176,225]]
-    .forEach(([x, y], i) => {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 7);
-      c.setAttribute('fill', bulbColors[i % bulbColors.length]);
-      c.setAttribute('class', 'bulb');
-      c.style.animationDelay = (i * 0.3) + 's';
-      $('bulbs').appendChild(c);
+  // ---- Stars and rotating wishes ----
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${rand(0, 100)}%;top:${rand(0, 70)}%;animation-delay:${rand(0, 3)}s`;
+    $('stars').appendChild(s);
+  }
+  const wishes = ['May this year bring you new beginnings.', 'Cheers to big goals and small wins.',
+    'Here is to health, laughter and great company.', 'Make 2027 your best chapter yet.', 'Dream bigger. Start sooner. Celebrate often.'];
+  let w = 0;
+  function nextWish() {
+    const el = $('wish');
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    el.textContent = wishes[w++ % wishes.length];
+  }
+  nextWish(); setInterval(nextWish, 4500);
+
+  // ---- Audio: Auld Lang Syne (traditional, public domain), simplified, with firework booms ----
+  const BEAT = 0.55, hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const SONG = [[60,1],[65,1.5],[65,.5],[65,1],[69,1],[67,1.5],[65,.5],[67,1],[69,1],[65,1.5],[65,.5],[69,1],[72,1],[74,3],
+    [74,1],[74,1.5],[72,.5],[69,1],[69,1],[65,1.5],[67,.5],[69,1],[65,1],[65,1.5],[62,.5],[62,1],[60,1],[65,4]];
+  const BASS = [53, 48, 53, 46, 46, 53, 48, 53]; // one root note per bar, starting after the pickup beat
+  let ac = null, master, noise, loopTimer;
+
+  function tone(freq, at, dur, type, vol) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g).connect(master); o.start(at); o.stop(at + dur + 0.05);
+  }
+  function playSong() {
+    const t0 = ac.currentTime + 0.1; let b = 0;
+    SONG.forEach(([m, beats]) => {
+      tone(hz(m), t0 + b * BEAT, beats * BEAT * 0.95, 'triangle', 0.3);
+      tone(hz(m + 12), t0 + b * BEAT, beats * BEAT * 0.6, 'sine', 0.08);
+      b += beats;
     });
+    BASS.forEach((m, i) => {
+      const at = t0 + (1 + i * 4) * BEAT;
+      tone(hz(m), at, 4 * BEAT * 0.95, 'sine', 0.22);
+      tone(hz(m + 7), at, 4 * BEAT * 0.95, 'sine', 0.08);
+    });
+    loopTimer = setTimeout(playSong, (b + 1) * BEAT * 1000);
+  }
+  function boom() {
+    if (!ac) return;
+    const src = ac.createBufferSource(), lp = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+    src.buffer = noise; lp.type = 'lowpass'; lp.frequency.value = rand(250, 600);
+    g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+    src.connect(lp).connect(g).connect(master); src.start(t); src.stop(t + 0.8);
+  }
+  function toggleMusic() {
+    const on = !ac;
+    if (on) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = $('vol').value; master.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      noise.getChannelData(0).forEach((_, i, d) => { d[i] = Math.random() * 2 - 1; });
+      playSong(); show(10);
+    } else { clearTimeout(loopTimer); ac.close(); ac = null; }
+    $('musicBtn').textContent = on ? 'Pause music' : 'Play music';
+    $('musicBtn').setAttribute('aria-pressed', on);
+    $('song').textContent = on ? 'Now playing: Auld Lang Syne (looping), with firework sounds.' : 'Music stopped.';
+  }
+  $('musicBtn').addEventListener('click', toggleMusic);
+  $('vol').addEventListener('input', e => { if (master) master.gain.value = e.target.value; });
 
-  // ---- Snow + confetti (one canvas) ----
-  const canvas = $('fx'), ctx = canvas.getContext('2d');
-  const confetti = [], confettiColors = ['#86EB22', '#E8A317', '#00A3E0', '#DA291C', '#FFFFFF'];
-  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
-  const makeFlake = () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-    r: Math.random() * 3 + 1, speed: Math.random() + 0.4, drift: Math.random() * 0.6 - 0.3 });
-  resize();
-  const flakes = Array.from({ length: 140 }, makeFlake);
-  addEventListener('resize', resize);
+  // ---- Fireworks engine ----
+  const cv = $('sky'), ctx = cv.getContext('2d');
+  const palette = ['#86EB22', '#00A3E0', '#E8A317', '#FFFFFF', '#DA291C', '#FF8FB1'];
+  const rockets = [], sparks = [];
+  let auto = !reduced;
+  const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  fit(); addEventListener('resize', fit);
 
-  function burst(x, y) {
-    for (let i = 0; i < 80; i++) {
-      const a = Math.random() * Math.PI * 2, v = Math.random() * 8 + 3;
-      confetti.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, life: 90 + Math.random() * 40,
-        color: confettiColors[i % confettiColors.length] });
+  function launch(x = rand(0.1, 0.9) * cv.width, y = rand(0.1, 0.5) * cv.height) {
+    rockets.push({ x, y: cv.height, ty: y, vy: -rand(9, 14), color: palette[Math.floor(Math.random() * palette.length)] });
+  }
+  function explode(x, y, color) {
+    boom();
+    const ring = Math.random() < 0.4, n = 100;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, v = ring ? 4.5 : rand(1, 6.5);
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color: Math.random() < 0.2 ? '#FFFFFF' : color });
     }
   }
   function frame() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    flakes.forEach(f => {
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-      f.y += f.speed; f.x += f.drift;
-      if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-      if (f.x > canvas.width) f.x = 0;
-      if (f.x < 0) f.x = canvas.width;
-    });
-    for (let i = confetti.length - 1; i >= 0; i--) {
-      const p = confetti[i];
-      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--;
-      ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 6, 4);
-      if (p.life <= 0) confetti.splice(i, 1);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i]; r.y += r.vy;
+      ctx.fillStyle = r.color; ctx.beginPath(); ctx.arc(r.x, r.y, 3, 0, Math.PI * 2); ctx.fill();
+      if (r.y <= r.ty) { explode(r.x, r.y, r.color); rockets.splice(i, 1); }
     }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.05; p.life -= 0.011;
+      ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill();
+      if (p.life <= 0) sparks.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
   frame();
-
-  // ---- Music: Jingle Bells (public domain) synthesised with Web Audio ----
-  const FREQ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392 };
-  const BEAT = 0.34;
-  const SONG = [['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1.5],['D4',0.5],['E4',4],
-    ['F4',1],['F4',1],['F4',1.5],['F4',0.5],['F4',1],['E4',1],['E4',1],['E4',0.5],['E4',0.5],['E4',1],['D4',1],['D4',1],['E4',1],['D4',2],['G4',2]];
-  let audio = null, loopTimer = null;
-
-  function bell(freq, at, dur) {
-    [1, 2].forEach((mult, i) => {
-      const osc = audio.createOscillator(), gain = audio.createGain();
-      osc.type = 'sine'; osc.frequency.value = freq * mult;
-      gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(0.16 / (i + 1), at + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, at + dur + 0.3);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(at); osc.stop(at + dur + 0.35);
-    });
-  }
-  function playSong() {
-    let t = 0;
-    const t0 = audio.currentTime + 0.1;
-    SONG.forEach(([note, beats]) => { bell(FREQ[note], t0 + t * BEAT, beats * BEAT); t += beats; });
-    loopTimer = setTimeout(playSong, (t + 2) * BEAT * 1000);
-  }
-  $('music').addEventListener('click', () => {
-    const on = !audio;
-    if (on) { audio = new (window.AudioContext || window.webkitAudioContext)(); playSong(); }
-    else { clearTimeout(loopTimer); audio.close(); audio = null; }
-    $('music').textContent = on ? 'Pause music' : 'Play music';
-    $('music').setAttribute('aria-pressed', on);
+  const show = (count = 20) => { for (let i = 0; i < count; i++) setTimeout(launch, i * 220); };
+  cv.addEventListener('click', e => launch(e.clientX, e.clientY));
+  setInterval(() => { if (auto && !document.hidden) launch(); }, 1300);
+  if (!reduced) setTimeout(() => show(8), 600);
+  $('showBtn').addEventListener('click', () => show(30));
+  $('autoBtn').addEventListener('click', e => {
+    auto = !auto;
+    e.target.textContent = 'Auto fireworks: ' + (auto ? 'on' : 'off');
+    e.target.setAttribute('aria-pressed', auto);
   });
 
-  // ---- Gift box reveal ----
-  const wishes = ['May your days be merry, bright and full of laughter.',
-    'Here is to new adventures and old traditions in 2027.',
-    'Peace, good health and plenty of cocoa to you and yours.',
-    'May every project ship early and every holiday plan go smoothly.',
-    'Wishing you time to rest, reflect and recharge.'];
-  function openGift() {
-    const gift = $('gift');
-    gift.classList.add('open');
-    $('giftMsg').textContent = wishes[Math.floor(Math.random() * wishes.length)];
-    const r = gift.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + 20);
-    setTimeout(() => gift.classList.remove('open'), 2500);
-  }
-  $('gift').addEventListener('click', openGift);
-  $('gift').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGift(); } });
-
-  // ---- Countdown + progress ring ----
-  const pad = n => String(n).padStart(2, '0');
-  const start = new Date(2026, 11, 1), target = new Date(2026, 11, 25), CIRC = 326.7;
-  function tick() {
-    const now = new Date(), diff = target - now, left = Math.max(diff, 0);
-    $('d').textContent = pad(Math.floor(left / 864e5));
-    $('h').textContent = pad(Math.floor(left / 36e5) % 24);
-    $('m').textContent = pad(Math.floor(left / 6e4) % 60);
-    $('s').textContent = pad(Math.floor(left / 1e3) % 60);
-    const p = Math.min(Math.max((now - start) / (target - start), 0), 1);
-    $('ringBar').style.strokeDashoffset = CIRC * (1 - p);
-    $('pct').textContent = Math.round(p * 100) + '%';
-    if (diff <= 0) $('ringText').textContent = 'Merry Christmas! The day has arrived.';
-  }
-  tick();
-  setInterval(tick, 1000);
-
-  // ---- Greeting form, validation and sharing ----
-  const nameInput = $('name'), hint = $('hint');
-  const validName = v => /^[A-Za-z][A-Za-z\s'-]{1,29}$/.test(v.trim());
-  let message = '';
-
-  function showHint(ok, text) {
-    nameInput.className = ok ? 'ok' : 'bad';
+  // ---- Resolution board (kept in memory only) ----
+  const goal = $('goal'), hint = $('hint'), list = $('list'), MAX = 8;
+  const ideas = ['Read 24 books', 'Walk 8,000 steps a day', 'Learn a new language', 'Save for a dream trip', 'Cook a new recipe weekly', 'Call family every Sunday'];
+  const items = [];
+  const valid = v => /^[A-Za-z0-9][A-Za-z0-9\s,.'&-]{2,59}$/.test(v.trim());
+  function say(ok, text) {
+    goal.className = ok ? 'ok' : 'bad';
     hint.className = 'hint ' + (ok ? 'ok' : 'bad');
     hint.textContent = text;
   }
-  nameInput.addEventListener('input', () => {
-    const v = nameInput.value;
-    if (!v.trim()) { nameInput.className = ''; hint.textContent = ''; return; }
-    validName(v) ? showHint(true, 'Looks good.') : showHint(false, 'Use 2-30 letters (spaces, hyphens and apostrophes allowed).');
+  function render() {
+    list.replaceChildren(...items.map(it => {
+      const li = document.createElement('li'), cb = document.createElement('input');
+      const text = document.createElement('span'), del = document.createElement('button');
+      li.className = it.done ? 'done' : '';
+      cb.type = 'checkbox'; cb.checked = it.done; cb.setAttribute('aria-label', 'Mark achieved: ' + it.text);
+      cb.addEventListener('change', () => { it.done = cb.checked; if (it.done) { launch(); launch(); } render(); });
+      text.textContent = it.text;
+      del.type = 'button'; del.className = 'ghost'; del.textContent = 'Remove';
+      del.addEventListener('click', () => { items.splice(items.indexOf(it), 1); render(); });
+      li.append(cb, text, del);
+      return li;
+    }));
+    const done = items.filter(i => i.done).length;
+    $('count').textContent = `${done} of ${items.length} achieved`;
+    $('barFill').style.width = (items.length ? done / items.length * 100 : 0) + '%';
+  }
+  goal.addEventListener('input', () => {
+    if (!goal.value.trim()) { goal.className = ''; hint.textContent = ''; return; }
+    valid(goal.value) ? say(true, 'Looks good.') : say(false, 'Use 3-60 characters: letters, numbers and basic punctuation.');
   });
-  $('wishForm').addEventListener('submit', e => {
+  $('ideaBtn').addEventListener('click', () => { goal.value = ideas[Math.floor(Math.random() * ideas.length)]; say(true, 'Edit it or press Add.'); });
+  $('form').addEventListener('submit', e => {
     e.preventDefault();
-    if (!validName(nameInput.value)) { showHint(false, 'Please enter a valid name first.'); return; }
-    message = `Merry Christmas, ${nameInput.value.trim()}! May 2026 end with joy and 2027 begin with promise.`;
-    $('greeting').textContent = message;
-    $('shareRow').hidden = false;
-    burst(innerWidth / 2, innerHeight / 3);
+    if (items.length >= MAX) { say(false, `You can add up to ${MAX} resolutions. Remove one first.`); return; }
+    if (!valid(goal.value)) { say(false, 'Please enter a valid resolution first.'); return; }
+    items.push({ text: goal.value.trim(), done: false });
+    goal.value = ''; goal.className = ''; say(true, 'Added. Here is a firework for it.');
+    launch(innerWidth / 2, innerHeight * 0.25); render();
   });
-  $('shareBtn').addEventListener('click', async () => {
-    try {
-      if (navigator.share) await navigator.share({ title: 'Happy Christmas 2026', text: message });
-      else { await navigator.clipboard.writeText(message); showHint(true, 'Greeting copied to your clipboard.'); }
-    } catch { showHint(false, 'Sharing was cancelled or is not available.'); }
-  });
-  $('downloadBtn').addEventListener('click', () => {
-    const c = document.createElement('canvas'); c.width = 1080; c.height = 600;
-    const g = c.getContext('2d'), grad = g.createLinearGradient(0, 0, 1080, 600);
-    grad.addColorStop(0, '#0A0A0A'); grad.addColorStop(1, '#2d4a14');
-    g.fillStyle = grad; g.fillRect(0, 0, 1080, 600);
-    g.textAlign = 'center'; g.fillStyle = '#86EB22'; g.font = '800 80px Open Sans, sans-serif';
-    g.fillText('Happy Christmas 2026', 540, 220);
-    g.fillStyle = '#FFFFFF'; g.font = '600 40px Open Sans, sans-serif';
-    g.fillText(`Merry Christmas, ${nameInput.value.trim()}!`, 540, 340);
-    g.font = '300 28px Open Sans, sans-serif';
-    g.fillText('May 2026 end with joy and 2027 begin with promise.', 540, 410);
-    const a = document.createElement('a');
-    a.download = 'christmas-card-2026.png'; a.href = c.toDataURL('image/png'); a.click();
-  });
+  render();
 </script>
 </body>
 </html>
